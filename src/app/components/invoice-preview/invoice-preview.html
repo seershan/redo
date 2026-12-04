@@ -1,0 +1,88 @@
+<article class="invoice-sheet">
+  <header class="sheet-header">
+    <div class="company-brand">
+      @if (invoice().company.logo) {
+        <img
+          [src]="invoice().company.logo"
+          alt="Company logo"
+          class="preview-logo"
+        />
+      }
+      <h2 class="company-name">{{ invoice().company.name || 'Your Company Name' }}</h2>
+      @if (invoice().company.address) {
+        <p class="company-meta">{{ invoice().company.address }}</p>
+      }
+      @if (invoice().company.email) {
+        <p class="company-meta">{{ invoice().company.email }}</p>
+      }
+      @if (invoice().company.taxId) {
+        <p class="company-meta">Tax ID: {{ invoice().company.taxId }}</p>
+      }
+    </div>
+
+    <div class="invoice-meta">
+      <span class="doc-label">INVOICE</span>
+      <h3 class="invoice-number">{{ invoice().invoiceNumber || 'INV-0000' }}</h3>
+      <div class="dates-block">
+        <p>
+          <span class="meta-label">Issued:</span>
+          @if (invoice().issueDate) {
+            {{ invoice().issueDate | date: 'mediumDate' }}
+          } @else {
+            —
+          }
+        </p>
+        <p>
+          <span class="meta-label">Due:</span>
+          @if (invoice().dueDate) {
+            {{ invoice().dueDate | date: 'mediumDate' }}
+          } @else {
+            —
+          }
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="bill-to">
+    <span class="meta-label">BILL TO</span>
+    <p class="client-name">{{ invoice().clientName || 'Client Name' }}</p>
+    <p class="client-email">{{ invoice().clientEmail || 'client@example.com' }}</p>
+  </section>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="num">Qty</th>
+        <th class="num">Unit Price</th>
+        <th class="num">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of invoice().items; track $index) {
+        <tr>
+          <td>{{ item.description || 'Untitled item' }}</td>
+          <td class="num">{{ item.quantity }}</td>
+          <td class="num">{{ item.unitPrice | currency: 'INR' }}</td>
+          <td class="num">{{ item.quantity * item.unitPrice | currency: 'INR' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer class="totals-section">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <span>{{ subtotal() | currency: 'INR' }}</span>
+    </div>
+    <div class="total-row">
+      <span>Tax ({{ invoice().taxRate }}%)</span>
+      <span>{{ taxAmount() | currency: 'INR' }}</span>
+    </div>
+    <div class="total-row grand-total">
+      <span>Total Due</span>
+      <span>{{ grandTotal() | currency: 'INR' }}</span>
+    </div>
+  </footer>
+</article>

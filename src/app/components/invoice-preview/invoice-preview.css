@@ -1,0 +1,175 @@
+.invoice-sheet {
+  background: var(--redo-white, #FFFFFF);
+  border: 1px solid var(--redo-blue-tint, #B6C9CF);
+  border-top: 6px solid var(--redo-orange, #FA9819);
+  border-radius: 10px;
+  padding: 2.5rem;
+  box-shadow: 0 12px 32px rgba(30, 61, 89, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: var(--font-sans, 'Rethink Sans', sans-serif);
+  color: var(--redo-black, #000000);
+}
+
+.invoice-sheet.pdf-capturing {
+  border: none;
+  border-top: 6px solid #FA9819;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.5rem;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  border-bottom: 1.5px solid var(--redo-navy, #1E3D59);
+  padding-bottom: 1.35rem;
+}
+
+.company-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.preview-logo {
+  max-height: 54px;
+  max-width: 160px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 0.45rem;
+}
+
+.company-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--redo-navy, #1E3D59);
+}
+
+.company-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--redo-caption, #48749E);
+}
+
+.invoice-meta {
+  text-align: right;
+}
+
+.doc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--redo-deep-orange, #CD4900);
+}
+
+.invoice-number {
+  margin: 0.2rem 0 0.65rem;
+  font-family: var(--font-serif, 'Hedvig Letters Serif', serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--redo-navy, #1E3D59);
+}
+
+.dates-block {
+  font-size: 0.86rem;
+  color: var(--redo-navy, #1E3D59);
+}
+
+.dates-block p {
+  margin: 0 0 0.3rem;
+}
+
+.meta-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--redo-caption, #48749E);
+  text-transform: uppercase;
+}
+
+.bill-to {
+  background: var(--redo-sky-blue, #DEEEFE);
+  border-left: 3px solid var(--redo-navy, #1E3D59);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+}
+
+.bill-to p {
+  margin: 0.2rem 0 0;
+}
+
+.client-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--redo-navy, #1E3D59);
+}
+
+.client-email {
+  font-size: 0.86rem;
+  color: var(--redo-caption, #48749E);
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.items-table th {
+  text-align: left;
+  padding: 0.75rem 0.6rem;
+  background: var(--redo-navy, #1E3D59);
+  color: var(--redo-white, #FFFFFF);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.items-table td {
+  padding: 0.85rem 0.6rem;
+  border-bottom: 1px solid var(--redo-sky-blue, #DEEEFE);
+  color: var(--redo-black, #000000);
+}
+
+.items-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals-section {
+  align-self: flex-end;
+  width: 100%;
+  max-width: 280px;
+  background: var(--redo-sky-blue, #DEEEFE);
+  border: 1px solid var(--redo-blue-tint, #B6C9CF);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--redo-navy, #1E3D59);
+  font-variant-numeric: tabular-nums;
+}
+
+.grand-total {
+  border-top: 1.5px solid var(--redo-navy, #1E3D59);
+  padding-top: 0.65rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-serif, 'Hedvig Letters Serif', serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--redo-navy, #1E3D59);
+}
